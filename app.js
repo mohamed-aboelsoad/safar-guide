@@ -53,11 +53,11 @@ window.planeGo=function(url){
  d.style.transition='transform .75s cubic-bezier(.6,0,.3,1)';d.style.transform='translateX(0)';
  try{sessionStorage.setItem('fly','1')}catch(e){}
  setTimeout(function(){location.href=url},800)};
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-fly]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();window.planeGo(a.href)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-fly]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();window.planeGo(new URL(a.getAttribute('href'),document.URL).href)});
 try{if(sessionStorage.getItem('fly')&&!RMq&&location.hash.indexOf('nofly')<0){sessionStorage.removeItem('fly');var d2=fx();d2.style.transform='translateX(0)';d2.getBoundingClientRect();d2.style.transition='transform .7s cubic-bezier(.5,0,.2,1) .1s';d2.style.transform='translateX(-105%)';setTimeout(function(){d2.remove()},1000)}}catch(e){}
 // hotels label
 (function(){var hc=document.getElementById('hcity2');if(!hc||!window.DEST)return;var q=function(k){return((location.search.match(new RegExp('[?&]'+k+'=(\\w+)'))||[])[1])};var d=window.DEST.filter(function(x){return x.id===q('d')})[0];if(!d)return;var n=d.places[q('p')]||d.ar;hc.textContent=n;document.getElementById('hcity').textContent='فنادق '+n;var b=document.getElementById('hback');b.href=d.url;b.textContent=d.ar})();
 // home search
 (function(){var q=document.getElementById('dq');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;[].forEach.call(document.querySelectorAll('#dcgrid .dc'),function(c){var m=!v||c.dataset.kw.indexOf(v)>-1||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=m?'':'none';if(m)n++});document.getElementById('dnone').hidden=n>0})})();
-(function(){var f=document.getElementById('hform');if(!f)return;f.addEventListener('submit',function(){var v=[].filter.call(document.querySelectorAll('#dcgrid .dc'),function(c){return c.style.display!=='none'})[0];if(v)window.planeGo(v.href);else{var s=document.getElementById('dest');s&&s.scrollIntoView()}})})();
+(function(){var f=document.getElementById('hform');if(!f)return;f.addEventListener('submit',function(){var v=[].filter.call(document.querySelectorAll('#dcgrid .dc'),function(c){return c.style.display!=='none'})[0];if(v)window.planeGo(new URL(v.getAttribute('href'),document.URL).href);else{var s=document.getElementById('dest');s&&s.scrollIntoView()}})})();
 })();
